@@ -22,7 +22,7 @@ Do not assume permission to deploy, reset an existing database, change authentic
 
 ## Install and migrate
 
-Select an explicitly reviewed numeric package tag through the available Composer repository. If Packagist publication is unavailable, add the package VCS repository using the installation guide. Development branches are useful for evaluation but are moving targets; record exactly what was tested.
+Install the public package through Packagist; no custom repository or GitHub authentication is required. Select an explicitly reviewed numeric package tag once available. Until the planned release is tagged, use `dev-develop` only for deliberate evaluation; it is a moving target, so record exactly what was tested.
 
 Publish the package configuration and single migration using the documented tags, inspect the migration against the host schema, and run it through the host's normal database process. All five package tables use `moztopia_notification_`, including `moztopia_notification_history`. The package must not take over an existing `notifications` table.
 
