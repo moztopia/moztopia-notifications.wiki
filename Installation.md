@@ -14,19 +14,19 @@ This package deliberately has no Laravel application scaffold, `artisan` applica
 
 The package is registered on [Packagist](https://packagist.org/packages/moztopia/notifications), and its GitHub repository is public. No custom VCS repository or GitHub credential is required for the public package.
 
-There is not yet a stable version tag. To evaluate the indexed development branch now:
+The current tagged integration checkpoint is `0.0.2`. Install it for a reproducible integration:
 
 ```sh
-composer require moztopia/notifications:dev-develop
+composer require moztopia/notifications:0.0.2
 ```
 
-After a stable version is tagged, normal stable installation becomes available:
+Composer can also select the current tagged version normally:
 
 ```sh
 composer require moztopia/notifications
 ```
 
-The planned `0.9.0` “Whisper” release is not available until its numeric tag is published. Prefer that fixed version for a reproducible integration once released.
+The planned `0.9.0` “Whisper” main-branch release remains pending. The `0.0.2` integration checkpoint does not establish real-device verification or production readiness. Use `dev-develop` only when deliberately evaluating moving development changes.
 
 Once the planned tag is published, pin the initial integration explicitly:
 

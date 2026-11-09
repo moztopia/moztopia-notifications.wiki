@@ -6,7 +6,7 @@
 
 One logical notification per recipient, one delivery per eligible device, one independent retry lifecycle per delivery.
 
-Available on [Packagist as `moztopia/notifications`](https://packagist.org/packages/moztopia/notifications). The public development branch is installable now; the planned `0.9.0` “Whisper” release still requires its version tag.
+Available on [Packagist as `moztopia/notifications`](https://packagist.org/packages/moztopia/notifications). The tagged `0.0.2` integration checkpoint is installable now; the planned `0.9.0` “Whisper” main-branch release remains pending. Real-device delivery is still unverified.
 
 ## Start here
 
