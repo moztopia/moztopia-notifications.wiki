@@ -12,13 +12,25 @@ This package deliberately has no Laravel application scaffold, `artisan` applica
 
 ## Composer
 
-After stable publication:
+The package is registered on [Packagist](https://packagist.org/packages/moztopia/notifications), and its GitHub repository is public. No custom VCS repository or GitHub credential is required for the public package.
+
+There is not yet a stable version tag. To evaluate the indexed development branch now:
+
+```sh
+composer require moztopia/notifications:dev-develop
+```
+
+After a stable version is tagged, normal stable installation becomes available:
 
 ```sh
 composer require moztopia/notifications
 ```
 
-This repository has not yet established a stable Packagist release. To test the reviewed development source before publication, add a Composer VCS repository in the consuming application's `composer.json`:
+The planned `0.9.0` “Whisper” release is not available until its numeric tag is published. Prefer that fixed version for a reproducible integration once released.
+
+### Optional direct VCS installation
+
+Use this alternative for a private fork or when deliberately bypassing Packagist. Add a Composer VCS repository in the consuming application's `composer.json`:
 
 ```json
 {
@@ -35,6 +47,8 @@ composer require moztopia/notifications:dev-develop
 ```
 
 ## Private GitHub installation
+
+**The official package repository is now public, so these credentials are not needed for its normal Packagist installation.** This section is retained for private forks or private-source workflows; substitute the actual private repository URL where appropriate.
 
 Packagist registration is not required for this method. Each developer or CI identity needs access to the private package repository. Being signed into GitHub in a browser does not authenticate Composer automatically.
 
