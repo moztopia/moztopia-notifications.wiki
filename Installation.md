@@ -14,10 +14,10 @@ This package deliberately has no Laravel application scaffold, `artisan` applica
 
 The package is registered on [Packagist](https://packagist.org/packages/moztopia/notifications), and its GitHub repository is public. No custom VCS repository or GitHub credential is required for the public package.
 
-The current tagged integration checkpoint is `0.0.2`. Install it for a reproducible integration:
+The current source tag is `0.9.0` “Whisper.” Install it for a reproducible integration:
 
 ```sh
-composer require moztopia/notifications:0.0.2
+composer require moztopia/notifications:0.9.0
 ```
 
 Composer can also select the current tagged version normally:
@@ -26,16 +26,17 @@ Composer can also select the current tagged version normally:
 composer require moztopia/notifications
 ```
 
-The planned `0.9.0` “Whisper” main-branch release remains pending. The `0.0.2` integration checkpoint does not establish real-device verification or production readiness. Use `dev-develop` only when deliberately evaluating moving development changes.
+The `0.9.0` source tag is available; [main promotion PR #12](https://github.com/moztopia/moztopia-notifications/pull/12) and publication of the named GitHub Release remain pending owner review. Neither the tag nor automated tests establish real-device verification or production readiness. Use `dev-develop` only for deliberate evaluation of moving changes.
 
-Once the planned tag is published, pin the initial integration explicitly:
+Confirm the installed version:
 
 ```sh
-composer require moztopia/notifications:0.9.0
 composer show moztopia/notifications
 ```
 
-If Composer reports the requested version unavailable, confirm that its Git tag has been published and indexed. Do not lower global stability settings to hide a missing release. For PHP/Laravel constraint conflicts, compare the host runtime and dependencies with package requirements rather than bypassing platform checks.
+If Composer reports the requested version unavailable, confirm that Packagist has indexed its Git tag and refresh the local Composer metadata cache if needed. Do not lower global stability settings to hide a missing release. For PHP/Laravel constraint conflicts, compare the host runtime and dependencies with package requirements rather than bypassing platform checks.
+
+Upgrading from `0.0.2` introduces no schema or configuration-key change. Preserve the already applied initial migration and existing data. Read the [canonical changelog and upgrade notes](https://github.com/moztopia/moztopia-notifications/blob/0.9.0/CHANGELOG.md).
 
 ## Service provider and configuration
 

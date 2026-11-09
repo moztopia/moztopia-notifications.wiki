@@ -25,7 +25,7 @@ composer update --with 'laravel/framework:^13.0' --with 'orchestra/testbench:^11
 composer test
 ```
 
-Current automated checkpoint: 47 Pest tests / 200 assertions pass on Laravel 12.71.0 and 13.40.0 with PHP 8.4.27 and 8.5.12. FCM 6.2.0 and APN 6.5.0 are the resolved stable transport packages. Composer validation and Pint PSR-12 checks also pass. No CI workflow or production deployment has been configured by this package.
+The `0.9.0` source candidate was revalidated: 47 Pest tests / 200 assertions pass on Laravel 12.71.0 and 13.40.0 with PHP 8.4.27 and 8.5.12. FCM 6.2.0 and APN 6.5.0 are the resolved stable transport packages. Composer validation and Pint PSR-12 checks also pass. No CI workflow or production deployment has been configured by this package.
 
 Run these with both supported PHP minor lines and a current security patch. Run formatting and Composer validation after source changes. Test the actual production database engine and queue driver in the consuming application's integration environment. Do not mistake SQLite unit tests for a Redis/database queue deployment check.
 
