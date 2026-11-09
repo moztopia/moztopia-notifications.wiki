@@ -22,7 +22,7 @@ Do not assume permission to deploy, reset an existing database, change authentic
 
 ## Install and migrate
 
-Install the public package through Packagist; no custom repository or GitHub authentication is required. Use numeric source tag `0.9.0` “Whisper” for reproducible testing. The main promotion and named GitHub Release remain pending owner review. Read the root changelog for requirements and upgrade notes. Use `dev-develop` only for deliberate evaluation of a moving target and record exactly what was tested. Neither a tag nor provider-mocked tests establishes production device delivery.
+Install the public package through Packagist; no custom repository or GitHub authentication is required. Use numeric source tag `0.9.0` “Whisper” for reproducible testing. The main promotion is merged, `main` is the default branch, and the immutable [0.9.0 Whisper release](https://github.com/moztopia/moztopia-notifications/releases/tag/0.9.0) is published. Read the root changelog for requirements and upgrade notes. Use `dev-develop` only for deliberate evaluation of a moving target and record exactly what was tested. Neither a tag nor provider-mocked tests establishes production device delivery.
 
 Publish the package configuration and single migration using the documented tags, inspect the migration against the host schema, and run it through the host's normal database process. All five package tables use `moztopia_notification_`, including `moztopia_notification_history`. The package must not take over an existing `notifications` table.
 

@@ -6,7 +6,7 @@
 
 One logical notification per recipient, one delivery per eligible device, one independent retry lifecycle per delivery.
 
-Available on [Packagist as `moztopia/notifications`](https://packagist.org/packages/moztopia/notifications). Source tag `0.9.0` “Whisper” is available for integration. The [main promotion](https://github.com/moztopia/moztopia-notifications/pull/12) and named GitHub Release are pending owner review. Real-device delivery is still unverified. See the [root changelog and release notes](https://github.com/moztopia/moztopia-notifications/blob/0.9.0/CHANGELOG.md).
+Available on [Packagist as `moztopia/notifications`](https://packagist.org/packages/moztopia/notifications). Source tag `0.9.0` “Whisper” is available for integration. The [main promotion](https://github.com/moztopia/moztopia-notifications/pull/12) is merged, `main` is the default branch, and the immutable [0.9.0 Whisper release](https://github.com/moztopia/moztopia-notifications/releases/tag/0.9.0) is published. Real-device delivery is still unverified. See the [root changelog and release notes](https://github.com/moztopia/moztopia-notifications/blob/0.9.0/CHANGELOG.md).
 
 ## Start here
 

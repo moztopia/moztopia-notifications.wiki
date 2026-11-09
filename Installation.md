@@ -26,7 +26,7 @@ Composer can also select the current tagged version normally:
 composer require moztopia/notifications
 ```
 
-The `0.9.0` source tag is available; [main promotion PR #12](https://github.com/moztopia/moztopia-notifications/pull/12) and publication of the named GitHub Release remain pending owner review. Neither the tag nor automated tests establish real-device verification or production readiness. Use `dev-develop` only for deliberate evaluation of moving changes.
+The immutable [0.9.0 Whisper release](https://github.com/moztopia/moztopia-notifications/releases/tag/0.9.0) is published and available through Packagist. [Main promotion PR #12](https://github.com/moztopia/moztopia-notifications/pull/12) is merged and `main` is the default branch. Neither the tag nor automated tests establish real-device verification or production readiness. Use `dev-develop` only for deliberate evaluation of moving changes.
 
 Confirm the installed version:
 
