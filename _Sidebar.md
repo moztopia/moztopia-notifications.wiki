@@ -1,6 +1,7 @@
 ![Moztopia Notifications](https://github.com/moztopia/moztopia-notifications/wiki/assets/moztopia-notifications.png)
 
 - [Overview](Home)
+- [Agents Start Here](Agents-Start-Here)
 - [Installation](Installation)
 - [Configuration](Configuration)
 - [Public API](API)

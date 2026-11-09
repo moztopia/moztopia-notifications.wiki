@@ -8,6 +8,8 @@ One logical notification per recipient, one delivery per eligible device, one in
 
 ## Start here
 
+**AI agents integrating the package: read [Agents Start Here](Agents-Start-Here) first.**
+
 1. [Install and migrate](Installation).
 2. [Configure credentials and environments](Configuration).
 3. [Register devices and use the public API](API).
