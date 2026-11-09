@@ -1,4 +1,4 @@
-![Moztopia Notifications](https://raw.githubusercontent.com/wiki/moztopia/moztopia-notifications/assets/moztopia-notifications.png)
+![Moztopia Notifications](https://github.com/moztopia/moztopia-notifications/wiki/assets/moztopia-notifications.png)
 
 - [Overview](Home)
 - [Installation](Installation)

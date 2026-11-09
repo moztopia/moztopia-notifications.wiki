@@ -1,4 +1,4 @@
-<p align="center"><img src="https://raw.githubusercontent.com/wiki/moztopia/moztopia-notifications/assets/moztopia-notifications.png" width="300" alt="Moztopia Notifications"></p>
+<p align="center"><img src="https://github.com/moztopia/moztopia-notifications/wiki/assets/moztopia-notifications.png" width="300" alt="Moztopia Notifications"></p>
 
 # Moztopia Notifications implementation guide
 
