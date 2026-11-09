@@ -1,0 +1,11 @@
+![Moztopia Notifications](https://raw.githubusercontent.com/wiki/moztopia/moztopia-notifications/assets/moztopia-notifications.png)
+
+- [Overview](Home)
+- [Installation](Installation)
+- [Configuration](Configuration)
+- [Public API](API)
+- [Architecture](Architecture)
+- [Operations](Operations)
+- [Security](Security)
+- [Flutter](Flutter)
+- [Testing and smoke procedure](Testing)
