@@ -6,7 +6,7 @@
 
 One logical notification per recipient, one delivery per eligible device, one independent retry lifecycle per delivery.
 
-Available on [Packagist as `moztopia/notifications`](https://packagist.org/packages/moztopia/notifications). Source tag `0.9.0` “Whisper” is available for integration. The [main promotion](https://github.com/moztopia/moztopia-notifications/pull/12) is merged, `main` is the default branch, and the immutable [0.9.0 Whisper release](https://github.com/moztopia/moztopia-notifications/releases/tag/0.9.0) is published. Real-device delivery is still unverified. See the [root changelog and release notes](https://github.com/moztopia/moztopia-notifications/blob/0.9.0/CHANGELOG.md).
+Available on [Packagist as `moztopia/notifications`](https://packagist.org/packages/moztopia/notifications). Source tag [0.9.2](https://github.com/moztopia/moztopia-notifications/tree/0.9.2) “Whisper” is integrated into `main` through [promotion PR #18](https://github.com/moztopia/moztopia-notifications/pull/18). It adds category push opt-outs that retain history, server-enforced history-only categories and category-specific Android channels, and includes the 0.9.1 MariaDB index fix. Use [Installation](Installation) for the additive migration and numeric version upgrade. Real-device delivery is still unverified. See the [versioned changelog](https://github.com/moztopia/moztopia-notifications/blob/0.9.2/CHANGELOG.md).
 
 ## Start here
 

@@ -27,6 +27,10 @@ composer test
 
 The `0.9.0` source candidate was revalidated: 47 Pest tests / 200 assertions pass on Laravel 12.71.0 and 13.40.0 with PHP 8.4.27 and 8.5.12. FCM 6.2.0 and APN 6.5.0 are the resolved stable transport packages. Composer validation and Pint PSR-12 checks also pass. No CI workflow or production deployment has been configured by this package.
 
+The 0.9.2 combined candidate passed **72 Pest tests / 316 assertions**, Pint (32 files), strict Composer validation and whitespace checks on PHP 8.4.27 / Laravel 13.42.0. Additional coverage includes independent push-category settings, history-only policy ceilings, creation/queued/retry eligibility, additive migration upgrade/rollback/data preservation and actual FCM SDK channel serialization with metadata retained. The earlier 0.9.0 compatibility matrix above is historical evidence, not a fresh 0.9.2 matrix.
+
+Recorded consumer evidence on [issue #16](https://github.com/moztopia/moztopia-notifications/issues/16) verifies fresh migration on isolated MariaDB 12.3.2 and 22 consumer tests / 148 assertions. It does not establish MariaDB concurrency, durable queue operation or phone delivery.
+
 Run these with both supported PHP minor lines and a current security patch. Run formatting and Composer validation after source changes. Test the actual production database engine and queue driver in the consuming application's integration environment. Do not mistake SQLite unit tests for a Redis/database queue deployment check.
 
 ## Real-device verification status
@@ -54,6 +58,9 @@ For each case send a fresh event key and stable notification UUID, and record th
 - Multiple devices: verify one visible history record and independent device intents. Make one provider submission fail transiently; only that intent may retry.
 - Provider rejection: test a safely controlled invalid token/credential condition. Verify correct error classification, bounded retry behavior and generation-safe invalidation without publishing credentials/tokens.
 - Tap handling: tap alerts from foreground/background/launch states, route to the intended authenticated screen, validate deep links, and avoid duplicate navigation/presentation.
+- Category push mute: disable one category while leaving another enabled; verify one history event per recipient and only eligible push. Disable after enqueue and before retry, then re-enable; skipped/previously suppressed events must not replay.
+- History-only policy: try enabling a server-forbidden category and verify history remains while push stays suppressed.
+- Android channels: verify configured channel selection for foreground/background/terminated cases with pre-created channels, plus unmapped fallback and OS-muted channels. Record actual display separately from server acceptance.
 - Queue outage: stop enqueue availability after message creation, restore it, run recovery and verify pending work is eventually attempted without duplicating history.
 - Deletion: delete visible history before a pending attempt, run any queued job and verify no new provider submission occurs. Accepted/in-flight submissions cannot be recalled.
 

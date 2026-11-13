@@ -8,11 +8,11 @@ The package namespace is `Moztopia\Notifications`. Public services are `Notifica
 
 ## Tables
 
-One initial publishable create migration owns all five package tables. All package entity primary keys are UUIDv7. Recipient morph IDs are UUIDs. Installation IDs, provider tokens, HMAC digests, generation counters and category names are values, not replacement entity identities.
+One initial publishable create migration owns all five package tables. Version 0.9.2 adds a separate reversible migration for the nullable JSON `push_categories` preference column; see [Installation](Installation) before upgrading an existing host. The history morph index has the explicit short name `mn_history_notifiable_index` for MariaDB/MySQL compatibility. All package entity primary keys are UUIDv7. Recipient morph IDs are UUIDs. Installation IDs, provider tokens, HMAC digests, generation counters and category names are values, not replacement entity identities.
 
 ### `moztopia_notification_preferences`
 
-`NotificationPreference` has an application identifier, owner morph type/UUID, global enabled flag, global push flag, application-defined category map and timestamps. A unique application/type/owner constraint provides exactly one preference record per recipient in an application. Defaults are enabled.
+`NotificationPreference` has an application identifier, owner morph type/UUID, global enabled flag, global push flag, application-defined history/category map, separate nullable push-only category map and timestamps. A unique application/type/owner constraint provides exactly one preference record per recipient in an application. Defaults are enabled.
 
 This record also supplies the per-recipient coordination row. Reusing it avoids adding a standalone lock table.
 
@@ -75,3 +75,7 @@ Every intent retries independently. Accepted A/C deliveries stay terminal while 
 Application idempotency and database claims provide best-effort duplicate prevention, not exactly-once delivery. A process/network failure after remote acceptance but before local commit creates an ambiguous outcome; resubmission may occur. Stable `notification_id`, grouping/collapse values and client deduplication reduce duplicate presentation. Already submitted messages cannot be recalled by logout, reassignment, preference changes or deletion.
 
 No client receipt, display or interaction state is inferred from provider acceptance. Receipt acknowledgment endpoints and storage are intentionally absent.
+
+## Category eligibility in 0.9.2
+
+Global `enabled` and `categories` still control history and push eligibility. `push_enabled`, recipient `push_categories`, application `push_categories` policy and device push settings further restrict push without removing history. Creation and every worker/retry attempt evaluate current push eligibility under the existing recipient coordination boundary. A skipped delivery is terminal; re-enabling push does not replay suppressed events or create intents for old history. Repeating an idempotency key retains the original event identity. A provider-accepted push cannot be recalled.

@@ -83,11 +83,12 @@ $current = $preferences->get($request->user());
 $preferences->update($request->user(), enabled: false);
 $preferences->update($request->user(), pushEnabled: false);
 $preferences->update($request->user(), categories: ['updates' => false]);
+$preferences->update($request->user(), pushCategories: ['messages' => false]);
 ```
 
-Omitted settings remain unchanged. A supplied categories map replaces the previous map; unspecified categories default to enabled. Category identifiers are application-defined strings, not a hardcoded enumeration. Defaults enable notifications and push.
+Omitted settings (`null`) remain unchanged. Each supplied `categories` or `pushCategories` map independently replaces its previous map; `[]` clears its overrides. Keys must be nonempty category strings of at most 120 bytes and values must be booleans. Unspecified categories default to allowed, subject to every other eligibility check. Category identifiers are application-defined strings, not a hardcoded enumeration. Defaults enable notifications and push.
 
-Global/category disablement suppresses new history and push. Push-only and device-only disablement preserve history. No active devices also preserves history. Workers recheck current preferences; disablement after creation suppresses pending push but leaves existing history. Skipped deliveries are terminal and are not automatically resurrected when settings are reenabled.
+Global/category disablement suppresses new history and push. Global push-only, per-category `pushCategories` and device-only disablement preserve history. Server-owned `push_categories` configuration can forbid category push even if a recipient enables it; see [Configuration](Configuration). No active devices also preserves history. Workers recheck current preferences; disablement after creation suppresses pending push but leaves existing history. Skipped deliveries are terminal and are not automatically resurrected when settings are reenabled.
 
 ## History
 

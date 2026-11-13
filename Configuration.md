@@ -59,3 +59,19 @@ References: [APNs channel](https://github.com/laravel-notification-channels/apn)
 The publishable file contains history enablement, a default 24-hour TTL, five attempts, backoff of 30/120/600/1800 seconds, queue settings, invalid-token cleanup, 30-day deduplication retention, seven-day delivery-detail retention and recovery batch size. The defaults section sets the default category and priority; payloads can override these, TTL and grouping. Custom data is JSON encoded into the provider-neutral `data` field.
 
 Set positive retry, timeout and retention values. Ensure the queue connection's `retry_after` exceeds the worker timeout and provider HTTP timeouts. Configuration changes do not change the identity/scope of existing delivery intents; re-register devices when changing application, transport project, bundle or environment identities.
+
+## Category push policy and Android channels (0.9.2)
+
+Add application-owned mappings to the published PHP configuration:
+
+```php
+'push_categories' => ['visits' => false],
+'android_channels' => [
+    'messages' => 'chat_messages',
+    'matches' => 'mutual_matches',
+],
+```
+
+`push_categories` maps category keys to booleans and is a server policy ceiling: `false` prevents push while preserving eligible history, even when the recipient explicitly enables that category. Empty maps preserve previous behavior. These settings are server configuration, not arbitrary request fields. Per-recipient push-only overrides use [pushCategories](API).
+
+`android_channels` maps category keys to nonempty Android channel ID strings. The actual FCM payload includes `android.notification.channel_id` for configured categories, retaining TTL, priority, collapse and custom data. Unmapped categories omit channel selection and retain the existing FCM default. The app must create matching device channels before receiving messages; server configuration cannot create channels or override OS permissions. Direct APNs is unchanged. Restart workers/rebuild config cache normally after configuration changes.

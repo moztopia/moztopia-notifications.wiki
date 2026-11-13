@@ -22,6 +22,12 @@ The server sends a visible notification plus provider-neutral custom data. Handl
 
 See [Google's Flutter receive guide](https://firebase.google.com/docs/cloud-messaging/flutter/receive-messages) and [Android client setup](https://firebase.google.com/docs/cloud-messaging/android/client).
 
+## Category-specific Android channels (0.9.2)
+
+Create the app's channels (for example `chat_messages` and `mutual_matches`) with the desired visible names/settings before receiving notifications. Configure those exact IDs under the server's `android_channels` map; see [Configuration](Configuration). The FCM notification payload selects the channel before Dart runs, including background/terminated presentation where Android permits it. Unmapped categories retain existing default behavior. Keep foreground local presentation consistent with the same channel IDs and avoid duplicate alerts. OS permissions and user channel settings remain authoritative.
+
+Expose per-category phone alert controls through the host API's `pushCategories` map, keeping history visible. Existing `categories` suppresses both history and push; it is not the push-only setting. History-only application categories use server policy and cannot be overridden by a member. Test mute/re-enable, pending retries and each configured channel on real devices.
+
 ## Direct iOS APNs
 
 Do not configure Firebase Messaging on iOS for this integration. Enable the Apple Push Notifications capability and appropriate provisioning entitlement. The iOS application obtains permission through UserNotifications and registers with APNs using `UIApplication.registerForRemoteNotifications()`.

@@ -22,9 +22,9 @@ Do not assume permission to deploy, reset an existing database, change authentic
 
 ## Install and migrate
 
-Install the public package through Packagist; no custom repository or GitHub authentication is required. Use numeric source tag `0.9.0` “Whisper” for reproducible testing. The main promotion is merged, `main` is the default branch, and the immutable [0.9.0 Whisper release](https://github.com/moztopia/moztopia-notifications/releases/tag/0.9.0) is published. Read the root changelog for requirements and upgrade notes. Use `dev-develop` only for deliberate evaluation of a moving target and record exactly what was tested. Neither a tag nor provider-mocked tests establishes production device delivery.
+Install the public package through Packagist; no custom repository or GitHub authentication is required. Use numeric source tag `0.9.2` “Whisper” for reproducible testing, or the documented numeric constraint. [Main promotion PR #18](https://github.com/moztopia/moztopia-notifications/pull/18) is merged. Read the [0.9.2 changelog](https://github.com/moztopia/moztopia-notifications/blob/0.9.2/CHANGELOG.md) and [Installation](Installation) before upgrading. Use `dev-develop` only for deliberate moving-target evaluation; record exactly what was tested. No device-delivery claim follows from a tag or mocked tests.
 
-Publish the package configuration and single migration using the documented tags, inspect the migration against the host schema, and run it through the host's normal database process. All five package tables use `moztopia_notification_`, including `moztopia_notification_history`. The package must not take over an existing `notifications` table.
+Fresh installations publish and run both migrations. Existing installations apply only the additive preference migration, retaining the original migration record and all data. Never republish the initial schema under a new timestamp or reset the host database. All five package tables use `moztopia_notification_`; the package must not take over an existing `notifications` table.
 
 Laravel discovers `NotificationsServiceProvider`. Do not copy package source into the application or add application scaffold/base classes to the package.
 
@@ -33,7 +33,7 @@ Laravel discovers `NotificationsServiceProvider`. Do not copy package source int
 - `Moztopia\Notifications\NotificationPayload` for provider-neutral payloads.
 - `Moztopia\Notifications\Services\NotificationService` for `send()` and `sendMany()`.
 - `Moztopia\Notifications\Services\NotificationDeviceService` for registration, rotation, push settings, owner-scoped removal and explicitly authorized reassignment.
-- `Moztopia\Notifications\Services\NotificationPreferenceService` for global/push/category preferences.
+- `Moztopia\Notifications\Services\NotificationPreferenceService` for global/push/category and independent push-only category preferences.
 - `Moztopia\Notifications\Services\NotificationHistoryService` for pagination, unread count, read/unread changes and cancellation-aware deletion.
 
 Use the [copyable API examples](API). Do not call the internal `NotificationPushMessage` through `$user->notify()`, invoke channels with multiple tokens, create new recipient history inside device retries, or write lifecycle models directly. `$user->notifications` remains the host's ordinary notification relation; it is not this package's history API.
@@ -44,7 +44,7 @@ The host owns authenticated routes, request validation, policies and resource se
 
 One logical event creates at most one history row per recipient and one delivery intent per eligible device. Reuse an application event key for retries/repeated submission; changing payload or target under the same key does not replace the original event. No key deliberately creates a new event.
 
-Global/category disablement suppresses new history and push. Push-only/device-only disablement preserves history. Recheck current eligibility in workers. Removal, reassignment, rotation and cancellation must keep using the package services so their coordination boundary is preserved.
+Global/category disablement suppresses new history and push. Global push-only, per-category push-only and device-only disablement preserve history. Server history-only policy is a ceiling; recipients cannot override it. Configure Android channel IDs on the server and create matching channels on the client. Recheck current eligibility in workers. Removal, reassignment, rotation and cancellation must keep using the package services so their coordination boundary is preserved.
 
 Deleting visible history must cancel pending deliveries and retain deduplication metadata. Do not replace that operation with raw SQL or native model deletion. Never resurrect accepted/skipped/permanently failed intents as part of an unrelated retry.
 
@@ -71,3 +71,5 @@ Handoff evidence should state the selected package version, host Laravel/PHP ver
 Keep names consistently `Notification`-prefixed and table names `moztopia_notification_`-prefixed. Preserve independent device retries and the tested locking boundary. Add focused Pest regression coverage for changed behavior. Use forward migrations after a version has been applied to data that must be preserved. Update the wiki locally through its Git clone and track wiki work under the parent repository's issues/Project; GitHub wikis have no PR surface.
 
 Keep public code/examples free of credentials, internal domains, workstation paths and proprietary details about other applications. Report any compatibility limitation or unverified behavior explicitly.
+
+Before pushing package changes or merging a main promotion, follow the parent repository's root `AGENTS.md` wiki gate: update impacted wiki pages, verify examples/links and version wording, publish via the local wiki Git clone, and record the exact published commit on the issue/PR. For changes with no wiki impact, record the reviewed pages and reason explicitly. Documentation publication is a prerequisite, not a post-release follow-up.
